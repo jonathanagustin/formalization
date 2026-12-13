@@ -1,0 +1,17 @@
+name: Palomar preflight 513
+on:
+  push:
+    branches: [palomar-preflight-513]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: c445de5ffa9676e864445d8d9e71e3be74dbde11
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight513
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"erdos/513/comparator.json","project_path":"erdos/513","authorization_relationship":"I am a responsible author or maintainer"}'
