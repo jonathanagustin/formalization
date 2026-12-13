@@ -1,0 +1,65 @@
+version: "v0.4"
+
+project:
+  name: "A Lean-verified upper bound of 12399/20000 for Erdős Problem 513"
+  description: >-
+    The compared theorem bounds Erdos513.maxTermConstant by 12399/20000.
+    The project contains an adaptation of the Lean proof at 31/50 by
+    Nakamoto Umaru, with modified arithmetic certificates and transition
+    schedules for the sharper threshold.
+  authors: ["Jonathan Agustin"]
+  responsible_maintainers: ["Jonathan Agustin"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30D15", "30D20"]
+
+sources:
+  - title: "A Lean-Verified Upper Bound of 0.61995 for the Erdős Maximum-Term Constant"
+    type: "paper"
+    authors: ["Jonathan Agustin"]
+    location: "https://doi.org/10.5281/zenodo.25118114"
+    relationship: "formalizes"
+  - title: "A Certified Upper Bound of 31/50 = 0.62000 for Erdős Problem #513"
+    authors: ["Nakamoto Umaru"]
+    type: "other"
+    relationship: "adapts"
+    location: "https://github.com/hhmm-umr/erdos-513-upper-bound/tree/8ec7a39cfc7c2e8d2c77e2533578e4da888f1bd2"
+    note: "Original proof and Lean development underlying the sharpened certificate."
+  - title: "Formal Conjectures, Erdős Problem 513"
+    type: "other"
+    relationship: "background"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/513.lean"
+    note: "Source for the ratio and maximum-term constant definitions."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000047&version=1"
+    relationship: "adapts"
+    note: "The registered 31/50 proof by Nakamoto Umaru."
+
+status:
+  scope: "One explicit upper bound. The exact value of the constant remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      notes: "AI-assisted search, proof adaptation, certificate generation and preparation of Comparator files."
+  notes: "Search and generation take place outside Lean. The resulting proof uses exact Lean computations."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Lean 4.36.0 checked the adapted theorem. Its reported axioms are propext,
+    Classical.choice and Quot.sound. Registry-equivalent Comparator, independent
+    mathematical review and priority review are pending.
+
+alignment:
+  statements:
+    - lean: "Erdos513.maxTermConstant_le"
+      module: "Solution"
+      status: "proved"
+      statement: "The maximum-term constant B is at most 12399/20000."
