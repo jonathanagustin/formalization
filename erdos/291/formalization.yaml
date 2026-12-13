@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 291: upper density one for harmonic denominator cancellation"
+  description: >-
+    Let L_n = lcm(1, ..., n) and a_n = sum_{k <= n} L_n / k, so that the n-th
+    harmonic number is a_n / L_n. The development proves, with no hypothesis,
+    that the set of n with gcd(a_n, L_n) > 1 has upper natural density 1. Wu
+    and Yan proved this conclusion assuming that the numbers 1 / log p are
+    linearly independent over the rationals. The statement is the conclusion of
+    erdos_291.variants.wu_yan in Formal Conjectures with that hypothesis
+    removed.
+  authors:
+    - name: "Jonathan Agustin"
+      orcid: "0009-0002-0785-7210"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Jonathan Agustin"
+      orcid: "0009-0002-0785-7210"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83", "11A05"]
+
+sources:
+  - title: "Densities of Denominator Cancellation in Harmonic Numbers"
+    authors: ["Jonathan Agustin"]
+    type: paper
+    relationship: formalizes
+    id: "doi:10.5281/zenodo.25123544"
+    location: "https://doi.org/10.5281/zenodo.25123544"
+    note: "Theorem 2 only. The upper natural density assertion is unconditional."
+  - title: "Erdős Problem #291"
+    authors:
+      - "T. F. Bloom"
+    id: "https://www.erdosproblems.com/291"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/291"
+    relationship: background
+    note: "Problem statement and discussion thread. On 28 December 2025 T. F. Bloom suggested removing the linear independence hypothesis."
+  - title: "On the denominators of harmonic numbers. IV"
+    authors:
+      - "Bing-Ling Wu"
+      - "Xiao-Hui Yan"
+    id: "doi:10.5802/crmath.282"
+    type: paper
+    location: "C. R. Math. Acad. Sci. Paris 360 (2022), 53–57"
+    relationship: background
+    note: "Theorem 2 proves the same conclusion under the linear independence hypothesis."
+  - title: "Erdős Problem 291 (Formal Conjectures)"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/291.lean"
+    type: other
+    relationship: background
+    note: "Source of the definitions of L and a and of the form of the statement."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/291.lean"
+    relationship: other
+    note: >-
+      States erdos_291.variants.wu_yan, the conditional version, without proof.
+      This development proves its conclusion unconditionally.
+
+status:
+  scope: >-
+    Fully formalized: the limsup of count(N) / N, taken in EReal, equals 1,
+    where count(N) is the number of n in [1, N] with gcd(a_n, L_n) > 1. Not
+    formalized: whether infinitely many n have gcd(a_n, L_n) = 1 (open), and
+    any lower density or logarithmic density statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude", "OpenAI language models"]
+      framework: "Claude Code"
+      tool_setup: "AI-assisted proof search and drafting, Lean 4 and Mathlib, checked by the Lean kernel"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    Language models proposed the argument and drafted the Lean proof. The
+    author directed the work. The Lean kernel checks the proof, which uses
+    only propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    None known. The statement equals the conclusion of the Formal Conjectures
+    statement erdos_291.variants.wu_yan with its hypothesis removed, and the
+    definitions of L and a are copied verbatim from that file.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statement and definitions were compared verbatim with the
+    Formal Conjectures file. No independent human review of the mathematics
+    has taken place.
+
+alignment:
+  namespace: "Erdos291"
+  statements:
+    - source: "Agustin, Densities of Denominator Cancellation in Harmonic Numbers, Theorem 2"
+      lean: "Erdos291.erdos_291_upper_density_one"
+      module: "Solution"
+      status: proved
+      note: >-
+        Unconditional version of the conclusion of Wu and Yan, Theorem 2, in the
+        form used by Formal Conjectures.
+
+acknowledgements: "Mathlib, Formal Conjectures, and the Palomar template."
