@@ -1,0 +1,10 @@
+#!/bin/sh
+# Check the subject only. Git supplies the subjects of merges and reverts.
+subject=$(head -n 1 "$1") || exit 1
+case "$subject" in
+  'Merge '*|'Revert "'*|'fixup! '*|'squash! '*|'amend! '*) exit 0 ;;
+esac
+if ! printf '%s\n' "$subject" | grep -Eq '^[a-z][a-z0-9-]*(\([a-zA-Z0-9._/-]+\))?!?: [^[:space:]]'; then
+  echo 'Use a Conventional Commit subject, e.g. feat(erdos-291): prove the density bound' >&2
+  exit 1
+fi
